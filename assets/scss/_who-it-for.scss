@@ -1,0 +1,268 @@
+@use 'variables' as *;
+
+.who-for-section {
+    position: relative;
+    min-height: 90vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background-color: #08120e;
+
+    .bg-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+    }
+
+    .who-for-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right,
+                rgba(7, 31, 23, 0.96) 0%,
+                rgba(7, 31, 23, 0.90) 25%,
+                rgba(7, 31, 23, 0.75) 50%,
+                rgba(7, 31, 23, 0.4) 80%,
+                rgba(7, 31, 23, 0.15) 100%);
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .who-for-glow {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 30% 50%,
+                rgba(46, 230, 107, 0.08) 0%,
+                transparent 60%);
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .who-for-grain {
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.5;
+    }
+
+    .who-for-container {
+        position: relative;
+        z-index: 2;
+        padding: 80px 20px;
+    }
+
+    .content-fixed-wrapper {
+        max-width: 800px;
+    }
+
+    .glass-container {
+        background: rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 50px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .section-label {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: $primary-green;
+        letter-spacing: 4px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        opacity: 0.9;
+    }
+
+    h2 {
+        font-family: "Outfit", sans-serif;
+        font-size: clamp(32px, 5.5vw, 48px);
+        font-weight: 700;
+        line-height: 1.15;
+        color: #ffffff;
+        margin-bottom: 20px;
+        letter-spacing: -1px;
+    }
+
+    .section-subtext {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.65);
+        max-width: 600px;
+        margin-bottom: 45px;
+        line-height: 1.6;
+    }
+
+    /* Slides Panel Wrapper */
+    .slides-panel-wrapper {
+        display: flex;
+        gap: 30px;
+        position: relative;
+        min-height: 240px;
+    }
+
+    /* Vertical Progress Indicator */
+    .vertical-progress-wrapper {
+        position: relative;
+        width: 2px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 2px;
+        margin: 10px 0;
+    }
+
+    .progress-fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 25%;
+        /* Logic for 4 slides */
+        background: $primary-green;
+        box-shadow: 0 0 10px rgba(46, 230, 107, 0.5);
+        transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        border-radius: 2px;
+        transform-origin: top;
+    }
+
+    .slides-panel {
+        flex: 1;
+        position: relative;
+    }
+
+    .slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 800ms ease, visibility 800ms;
+
+        &.active {
+            opacity: 1;
+            visibility: visible;
+
+            .slide-category {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .slide-title {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .slide-description {
+                opacity: 1;
+            }
+        }
+    }
+
+    .slide-category {
+        font-size: 0.9rem;
+        color: $primary-green;
+        margin-bottom: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        transform: translateY(10px);
+        transition: all 600ms ease 100ms;
+        opacity: 0;
+    }
+
+    .slide-title {
+        font-family: "Outfit", sans-serif;
+        font-size: 2rem;
+        font-weight: 600;
+        color: #ffffff;
+        margin-bottom: 14px;
+        line-height: 1.25;
+        transform: translateY(8px);
+        transition: all 600ms ease 300ms;
+        opacity: 0;
+    }
+
+    .slide-description {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.6;
+        max-width: 580px;
+        transition: all 600ms ease 500ms;
+        opacity: 0;
+    }
+
+    /* Pagination Dots (Subtle) */
+    .pagination-dots {
+        display: flex;
+        gap: 10px;
+        margin-top: 40px;
+
+        .dot {
+            width: 25px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 1px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+
+            &.active {
+                background: $primary-green;
+                width: 40px;
+            }
+        }
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: $bp-tablet) {
+        padding: 80px 0;
+        min-height: auto;
+
+        .glass-container {
+            padding: 35px 25px;
+            border-radius: 0;
+            background: rgba(0, 0, 0, 0.4);
+            border-left: none;
+            border-right: none;
+        }
+
+        .who-for-overlay {
+            background: linear-gradient(to bottom,
+                    rgba(7, 31, 23, 0.98) 0%,
+                    rgba(7, 31, 23, 0.85) 50%,
+                    rgba(7, 31, 23, 0.98) 100%);
+        }
+
+        .content-fixed-wrapper {
+            text-align: center;
+        }
+
+        .section-subtext {
+            margin: 0 auto 35px;
+        }
+
+        .slides-panel-wrapper {
+            flex-direction: column;
+            gap: 20px;
+            min-height: 320px;
+        }
+
+        .vertical-progress-wrapper {
+            display: none;
+        }
+
+        .pagination-dots {
+            justify-content: center;
+        }
+
+        .slide-title {
+            font-size: 1.7rem;
+        }
+    }
+}

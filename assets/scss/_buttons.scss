@@ -1,0 +1,38 @@
+@use 'variables' as *;
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border-radius: 30px; // Rounded as requested
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+
+    &-primary {
+        background-color: desaturate($primary-green, 5%); // Reduce saturation by 5%
+        color: #000;
+        border: 1px solid desaturate($primary-green, 5%);
+        padding: 12px 26px; // Adjust padding
+        box-shadow: 0 4px 20px rgba($primary-green, 0.25); // Subtle glow
+
+        &:hover {
+            box-shadow: 0 0 15px rgba($primary-green, 0.4);
+            transform: translateY(-1px);
+        }
+    }
+
+    &-outline {
+        background-color: transparent;
+        color: $text-light;
+        border: 1px solid rgba(255, 255, 255, 0.2); // Increased opacity
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.05); // Subtle fade
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+    }
+}

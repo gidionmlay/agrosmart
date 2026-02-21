@@ -1,0 +1,259 @@
+/* assets/scss/_capabilities.scss */
+
+/* 1️⃣ SECTION STRUCTURE */
+.platform-capabilities {
+    padding-top: 140px;
+    padding-bottom: 200px;
+    /* Increased bottom padding for depth effect */
+    position: relative;
+    overflow: hidden;
+
+    /* Background Gradient (Continuity Layer) */
+    background: linear-gradient(180deg,
+            #041a14 0%,
+            #06251c 40%,
+            #051e17 100%);
+
+    /* Subtle radial center depth (Existing) */
+    &::before {
+        content: "";
+        position: absolute;
+        width: 900px;
+        height: 900px;
+        background: radial-gradient(circle, rgba(46, 204, 113, 0.05) 0%, transparent 70%);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    /* 3️⃣ NEW SECTION DEPTH */
+    &::after {
+        content: "";
+        position: absolute;
+        width: 1200px;
+        height: 600px;
+        background: radial-gradient(ellipse at center,
+                rgba(46, 204, 113, 0.06),
+                transparent 70%);
+        bottom: -200px;
+        left: 50%;
+        transform: translateX(-50%);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .container {
+        position: relative;
+        z-index: 2;
+    }
+}
+
+/* 2️⃣ SECTION HEADER */
+.capabilities-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 110px;
+    /* Increased spacing */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .section-label {
+        font-size: 14px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #2ecc71;
+        opacity: 0.8;
+        margin-bottom: 16px;
+        display: block;
+        font-weight: 500;
+    }
+
+    h2 {
+        font-size: 42px;
+        font-weight: 600;
+        color: #ffffff;
+        line-height: 1.2;
+        margin-bottom: 20px;
+
+        @media (max-width: 991px) {
+            font-size: 36px;
+        }
+
+        @media (max-width: 768px) {
+            font-size: 32px;
+        }
+    }
+
+    .subtitle {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.7);
+        max-width: 680px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+}
+
+/* 3️⃣ FEATURE GRID LAYOUT */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 80px;
+    position: relative;
+    /* For separators */
+
+    /* 1️⃣ VERTICAL SEPARATORS (Desktop Only) */
+    @media (min-width: 1025px) {
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom,
+                    transparent,
+                    rgba(255, 255, 255, 0.05),
+                    transparent);
+            pointer-events: none;
+        }
+
+        &::before {
+            left: 33.33%;
+            /* First third */
+            transform: translateX(-50%);
+            /* Center on line */
+        }
+
+        &::after {
+            left: 66.66%;
+            /* Second third */
+            transform: translateX(-50%);
+        }
+    }
+
+    @media (max-width: 1024px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+}
+
+/* 4️⃣ FEATURE ITEM DESIGN */
+.feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.4s ease;
+
+    /* Animation Initial State */
+    opacity: 0;
+    transform: translateY(30px);
+
+    &.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Hover State */
+    &:hover {
+        transform: translateY(-6px);
+
+        /* 2️⃣ DIVIDER UPGRADE HOVER */
+        .divider {
+            opacity: 1;
+            box-shadow: 0 0 15px rgba(46, 204, 113, 0.3);
+        }
+    }
+
+    /* 5️⃣ ICON STYLE & FLOAT ANIMATION */
+    .icon {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #2ecc71;
+        animation: floatIcon 5s ease-in-out infinite;
+        /* 4️⃣ FLOAT ANIMATION */
+
+        i {
+            font-size: 32px;
+            filter: drop-shadow(0 0 12px rgba(46, 204, 113, 0.4));
+        }
+    }
+
+    /* Staggered float delays */
+    &:nth-child(2) .icon {
+        animation-delay: 1s;
+    }
+
+    &:nth-child(3) .icon {
+        animation-delay: 0.5s;
+    }
+
+    &:nth-child(4) .icon {
+        animation-delay: 2s;
+    }
+
+    &:nth-child(5) .icon {
+        animation-delay: 1.5s;
+    }
+
+    &:nth-child(6) .icon {
+        animation-delay: 2.5s;
+    }
+
+
+    /* 2️⃣ UPGRADED DIVIDER LINE */
+    .divider {
+        width: 70%;
+        height: 1px;
+        margin: 0 auto 25px;
+        background: linear-gradient(to right,
+                transparent,
+                rgba(46, 204, 113, 0.5),
+                transparent);
+        opacity: 0.6;
+        transition: all 0.4s ease;
+    }
+
+    h4 {
+        text-align: center;
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #ffffff;
+    }
+
+    p {
+        text-align: center;
+        font-size: 14px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.7);
+        max-width: 260px;
+        margin: 0 auto;
+    }
+}
+
+/* 4️⃣ FLOAT ANIMATION KEYFRAMES */
+@keyframes floatIcon {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}

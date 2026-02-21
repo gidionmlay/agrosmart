@@ -1,0 +1,220 @@
+.impact-section {
+    position: relative;
+    padding: 140px 20px;
+    background-image: url('/assets/img/hero-section/section/smart.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-blend-mode: overlay;
+    overflow: hidden;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right,
+                rgba(5, 25, 18, 0.92) 20%,
+                rgba(5, 25, 18, 0.70) 55%,
+                rgba(5, 25, 18, 0.85) 100%);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 75% 50%,
+                rgba(138, 255, 193, 0.05),
+                transparent 60%);
+        z-index: 1;
+        pointer-events: none;
+
+        @media (max-width: 768px) {
+            display: none;
+        }
+    }
+
+    >* {
+        position: relative;
+        z-index: 2;
+    }
+}
+
+.impact-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(8, 35, 25, 0.9),
+            rgba(8, 35, 25, 0.95));
+    backdrop-filter: blur(3px);
+    z-index: 1;
+}
+
+.impact-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    color: #ffffff;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 10%;
+        height: 80%;
+        width: 1px;
+        background: rgba(255, 255, 255, 0.08);
+        pointer-events: none;
+
+        @media (max-width: 991px) {
+            display: none;
+        }
+    }
+}
+
+.impact-left {
+    .impact-tag {
+        font-size: 13px;
+        letter-spacing: 3px;
+        opacity: 0.7;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    h2 {
+        font-size: 48px;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.5px;
+        margin: 20px 0;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.7);
+        max-width: 500px;
+        margin-bottom: 30px;
+    }
+}
+
+.brand-gradient {
+    background: linear-gradient(to right, #8affc1, #2ecc71);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.impact-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: #8affc1;
+    color: #0c1e15;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(138, 255, 193, 0.2);
+    }
+}
+
+.impact-right {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+
+    &::before {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle,
+                rgba(138, 255, 193, 0.05),
+                transparent 70%);
+        top: 50%;
+        right: -150px;
+        transform: translateY(-50%);
+        z-index: -1;
+        pointer-events: none;
+    }
+}
+
+.stat-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    h3 {
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: -1px;
+        margin-bottom: 10px;
+        color: #8affc1;
+    }
+
+    p {
+        font-size: 14px;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.6);
+        margin: 0;
+    }
+
+    &:hover {
+        transform: translateY(-5px);
+    }
+}
+
+.stat-pill {
+    display: inline-block;
+    background: rgba(138, 255, 193, 0.1);
+    border: 1px solid rgba(138, 255, 193, 0.25);
+    color: #8affc1;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+// Mobile Responsive Tweaks
+@media (max-width: 991px) {
+    .impact-container {
+        grid-template-columns: 1fr;
+        gap: 60px;
+        text-align: center;
+    }
+
+    .impact-left p {
+        margin: 0 auto 30px;
+    }
+
+    .impact-right {
+        &::before {
+            right: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .impact-section {
+        padding: 80px 20px;
+    }
+
+    .impact-left h2 {
+        font-size: 36px;
+    }
+
+    .impact-right {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}

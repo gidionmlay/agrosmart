@@ -1,0 +1,27 @@
+// Colors
+$bg-color: #0B0F0D;
+$primary-green: #2EE66B;
+$text-muted: #B5C1BB;
+$text-light: #F4F6F5;
+$glass-bg: rgba(255, 255, 255, 0.05);
+$glass-border: rgba(255, 255, 255, 0.1);
+$glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+// Typography
+$font-main: 'Inter', sans-serif;
+$font-display: 'Inter', sans-serif; // Using Inter for both as requested, but keeping variable if we want to switch
+
+// Breakpoints
+$bp-mobile: 576px;
+$bp-tablet: 768px;
+$bp-desktop: 992px;
+$bp-large: 1200px;
+
+// Spacing
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 32px;
+$spacing-xl: 64px;
+
+// Layout
+$container-max-width: 1200px;

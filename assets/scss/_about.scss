@@ -1,0 +1,121 @@
+@use 'variables' as *;
+
+.about-section {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 100px 0;
+    background: #08120e;
+    filter: brightness(1.08) contrast(1.05);
+
+    .about-bg {
+        position: absolute;
+        inset: 0;
+        background: url("../img/hero-section/section/team.jpeg") center right/cover no-repeat;
+        z-index: 1;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right,
+                rgba(7, 31, 23, 0.96) 0%,
+                rgba(7, 31, 23, 0.90) 20%,
+                rgba(7, 31, 23, 0.75) 45%,
+                rgba(7, 31, 23, 0.45) 70%,
+                rgba(7, 31, 23, 0.15) 90%);
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 85% 50%,
+                rgba(138, 255, 193, 0.10),
+                transparent 55%);
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .about-overlay,
+    .about-glow {
+        display: none;
+    }
+
+    .about-content {
+        position: relative;
+        z-index: 3;
+        max-width: 600px;
+        text-align: left;
+    }
+
+    .section-tag {
+        display: inline-block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: $primary-green;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    h2 {
+        font-size: 48px;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.5px;
+        color: #ffffff;
+        margin-bottom: 24px;
+    }
+
+    p {
+        font-size: 18px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.82);
+        margin-bottom: 40px;
+    }
+
+    .about-actions {
+        display: flex;
+        gap: 20px;
+    }
+
+    @media (max-width: $bp-tablet) {
+        padding: 80px 0;
+        min-height: auto;
+        text-align: center;
+
+        &::after {
+            opacity: 0.6;
+        }
+
+        .about-bg {
+            background-position: center center;
+        }
+
+        .about-content {
+            max-width: 100%;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 36px;
+        }
+
+        .about-actions {
+            justify-content: center;
+            flex-direction: column;
+            gap: 15px;
+
+            .btn {
+                width: 100%;
+            }
+        }
+    }
+}

@@ -1,0 +1,39 @@
+@use 'variables' as *;
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(14px); // Increased blur
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.12); // Adjusted border
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); // Base shadow
+    padding: $spacing-md + 4px; // Increase internal padding by 4px
+    transition: all 0.3s ease;
+
+    &:hover {
+        transform: translateY(-6px); // Increased lift
+        box-shadow:
+            0 8px 30px rgba(0, 0, 0, 0.4),
+            0 0 40px rgba($primary-green, 0.05); // Refined shadow
+        border-color: rgba($primary-green, 0.3);
+    }
+}
+
+.pill-tag {
+    display: inline-block;
+    padding: 10px 20px; // Refined padding
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.15); // Border opacity 0.15
+    border-radius: 30px; // Rounded
+    font-size: 0.85rem;
+    color: $text-muted;
+    margin-right: 16px; // Gap 16px
+    margin-bottom: 16px; // Gap 16px
+    transition: all 0.3s ease;
+
+    &:hover {
+        border-color: $primary-green;
+        color: $primary-green;
+        transform: translateY(-2px); // Hover lift
+    }
+}
